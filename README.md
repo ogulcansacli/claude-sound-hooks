@@ -31,9 +31,7 @@ Open Claude Code in any project and paste:
 
 > Install the sound hooks from `https://github.com/ogulcansacli/claude-sound-hooks`. Clone or download the repo, run `install.sh`, and merge the entries from `settings-snippet.json` into my `~/.claude/settings.json` without overwriting my existing hooks. Then remind me to open `/hooks` once to reload the config.
 
-Claude will handle the clone, copy the script, create `~/.claude/sounds/`, and merge the JSON.
-
-You still need to provide the two `.wav` files (see [Sounds](#sounds) below).
+Claude will handle the clone, copy the script and the bundled sounds, and merge the JSON. Works out of the box — no extra files needed.
 
 ### Option B — Manual install
 
@@ -43,7 +41,7 @@ cd claude-sound-hooks
 ./install.sh
 ```
 
-This installs the helper script to `~/.claude/scripts/play-sound-if-bg.sh` and creates `~/.claude/sounds/`.
+This installs the helper script to `~/.claude/scripts/play-sound-if-bg.sh` and copies the bundled `help.wav` and `done.wav` into `~/.claude/sounds/` (existing files are kept — your customisations are safe).
 
 Then open `~/.claude/settings.json` and **append** these two entries to the `Notification` and `Stop` arrays under `hooks` (do NOT replace anything that's already there):
 
@@ -84,7 +82,14 @@ After saving, open the `/hooks` menu in Claude Code once (this reloads the confi
 
 ## Sounds
 
-The repo doesn't ship the `.wav` files — drop your own at:
+The repo ships with two ready-to-go sounds in `sounds/`:
+
+| File | Plays on | Mood |
+|---|---|---|
+| `help.wav` | `Notification` — Claude wants your attention | "hey, look here" |
+| `done.wav` | `Stop` — Claude finished its turn | "all done" |
+
+`install.sh` copies them to `~/.claude/sounds/`. To use your own, just drop replacement files at the same paths:
 
 ```
 ~/.claude/sounds/help.wav
@@ -93,7 +98,7 @@ The repo doesn't ship the `.wav` files — drop your own at:
 
 Any format `afplay` accepts works (`.wav`, `.aiff`, `.mp3`, `.m4a`).
 
-### Quick start with macOS built-in sounds
+### Or use macOS built-in sounds
 
 ```bash
 cp /System/Library/Sounds/Funk.aiff  ~/.claude/sounds/help.wav

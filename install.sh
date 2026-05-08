@@ -2,10 +2,12 @@
 #
 # install.sh — Claude Code sound hooks installer
 #
-# Copies the helper script to ~/.claude/scripts/ and creates the
-# ~/.claude/sounds/ directory. Does NOT modify settings.json — you
-# add the hook entries yourself (see settings-snippet.json) or ask
-# Claude to merge them in a session.
+# Copies the helper script and bundled sound files into ~/.claude/.
+# Does NOT modify settings.json — you append the hook entries
+# yourself (see settings-snippet.json) or ask Claude to merge them.
+#
+# Existing files in ~/.claude/sounds/ are kept; the installer only
+# fills in missing ones, so your customisations are safe.
 #
 # Usage:
 #   ./install.sh
@@ -25,21 +27,35 @@ mkdir -p "$DEST_SCRIPTS" "$DEST_SOUNDS"
 
 cp "$SCRIPT_DIR/play-sound-if-bg.sh" "$DEST_SCRIPTS/play-sound-if-bg.sh"
 chmod +x "$DEST_SCRIPTS/play-sound-if-bg.sh"
-
 echo "✓ installed $DEST_SCRIPTS/play-sound-if-bg.sh"
-echo "✓ created   $DEST_SOUNDS/"
-echo
-echo "Next steps:"
-echo "  1. Drop your sound files at:"
-echo "       $DEST_SOUNDS/help.wav   (plays when Claude needs your attention)"
-echo "       $DEST_SOUNDS/done.wav   (plays when Claude finishes a turn)"
-echo
-echo "     Or use macOS built-ins:"
-echo "       cp /System/Library/Sounds/Funk.aiff  $DEST_SOUNDS/help.wav"
-echo "       cp /System/Library/Sounds/Glass.aiff $DEST_SOUNDS/done.wav"
-echo
-echo "  2. Merge settings-snippet.json into ~/.claude/settings.json"
-echo "     (see README for the exact JSON to append)."
-echo
-echo "  3. Open the /hooks menu in Claude Code once to reload config,"
-echo "     or restart the session."
+
+for sound in help.wav done.wav; do
+  src="$SCRIPT_DIR/sounds/$sound"
+  dst="$DEST_SOUNDS/$sound"
+  if [[ ! -f "$src" ]]; then
+    echo "  skipped $sound — not bundled in this checkout"
+    continue
+  fi
+  if [[ -e "$dst" ]]; then
+    echo "  kept existing $dst"
+  else
+    cp "$src" "$dst"
+    echo "✓ installed $dst"
+  fi
+done
+
+cat <<EOF
+
+Next steps:
+  1. Append the entries from settings-snippet.json to your
+     ~/.claude/settings.json under hooks.Notification and hooks.Stop.
+     (See README for the exact JSON.) Do NOT replace existing hooks.
+
+  2. Open the /hooks menu in Claude Code once to reload config,
+     or restart your session. New sessions pick the hooks up
+     automatically.
+
+To use your own sounds, drop them at:
+  $DEST_SOUNDS/help.wav   (plays when Claude needs your attention)
+  $DEST_SOUNDS/done.wav   (plays when Claude finishes a turn)
+EOF
