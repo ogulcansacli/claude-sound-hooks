@@ -1,0 +1,27 @@
+{
+  "_comment": "Merge these two entries into your ~/.claude/settings.json under .hooks.Notification and .hooks.Stop. Do NOT replace existing hooks — append to the arrays.",
+  "hooks": {
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $HOME/.claude/scripts/play-sound-if-bg.sh $HOME/.claude/sounds/help.wav",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $HOME/.claude/scripts/play-sound-if-bg.sh $HOME/.claude/sounds/done.wav",
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}
